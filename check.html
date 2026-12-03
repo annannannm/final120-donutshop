@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Donut Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/donutlogo.png" width="100" alt="Donut Logo">
+            <h2>Donut Shop</h2>
+            <h1 style="font-family: monospace; color: pink; font-size: 40px;">Checkout</h1>
+        </div>
+    </header>
+
+    <div class="checkout-box">
+        <h2>Order Summary</h2>
+        <ul id="checkout-items" class="cart-items">
+        </ul>
+
+        <div class="cart-total">
+            <strong>Final Total:</strong> $<span id="checkout-total">0.00</span>
+        </div>
+
+        <div class="checkout-actions">
+            <a class="back-btn">Place Order</a>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+</html>
