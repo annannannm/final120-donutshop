@@ -30,9 +30,13 @@ body{
     font-size: 45px;
     color: palevioletred;
 }
-.logo h1{
-    margin-top: 10px;
+
+
+.log{ 
+    background-color: transparent;
+    border:none;
 }
+
 
 .greeter{
     padding-top: 90px;
@@ -132,11 +136,11 @@ input[type="text"] {
   text-align: center;
   display: block;
   color: pink;
-border: #333;
+  border: #333;
 }
 
 
-.dude{
+.card-img{
     width: 100px;
     height: 160px;
     object-fit: contain;
@@ -152,7 +156,8 @@ border: #333;
     gap: 18px; 
 }
 
-.item {
+.item, .menu-card {
+    height: 256px;
     display: flex;
     flex-direction: column;
     align-items: center;   
@@ -170,8 +175,12 @@ border: #333;
     color: palevioletred;
 }
 
+.item img{
+    max-width:200px;
+}
 
 .cartbtn{
     margin-top: auto;
-    margin-bottom: 7px;
+    margin-bottom: auto;
 }
+
