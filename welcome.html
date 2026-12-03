@@ -1,17 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Donut Shop</title>
-        <link rel="stylesheet" href="styles.css" />
+    <title>ayyyy</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+        <div class = "logo">
+            <button class = "log" onclick = "window.location.href = 'index.html'">
+                <img src = "images/donutlogo.png" width = "100">
+            </button>
+                <h2>Donut Shop</h2>
+            <h1 style="font-family: monospace; color: pink; font-size: 40px;">Menu</h1>
+        </div>
+        </header>
 
-<h1>The welcome page for customers</h1>
+    <div class="tab-buttons">
+        <button class="tabbtn active" data-target="tab1">Donuts</button>
+        <button class="tabbtn" data-target="tab2">Drinks</button>
+    </div>
 
+    <div id="tab1" class="tab-content active">
+        <h1>Donuts</h1>
+        <p style="color: black;">Pick from our finest selection of donuts</p>
+        <div class="menu-scroll-box">
 
+<div id="customer-donut-items" class="item-grid">
+        <div class="item">
+            <img class="card-img" src="images/pinkdonut.png" alt="">
+            <p class="card-title">Strawberry Frosted Sprinkles</p>
+            <h2 class= "card-price">2.99</h2>
+            <p class = "card-stock"></p>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
 
+         <div class="item">
+            <img class = "card-img" src="images/plusdonut.png" alt="">
+            <p class="card-title">Cross Donut</p>
+            <h2 class= "card-price">4.99</h2>
+            <p class = "card-stock"></p>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
 
+         <div class="item">
+            <img class = "card-img" src="images/purpledonut.png" alt="">
+            <p class="card-title">Purple Jelly Donut</p>
+            <h2 class= "card-price">3.99</h2>
+            <p class = "card-stock"></p>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="images/pinkdonut.png" alt="">
+            <p class="card-title">The "zuudddeee" Donut</p>
+            <h2 class= "card-price">5.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="images/donutlogo.png" alt="">
+            <p class="card-title">Turkey Bacon Donut</p>
+            <h2 class= "card-price">7.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="images/donutlogo.png" alt="">
+            <p class="card-title">Donut Donut</p>
+            <h2 class= "card-price">10.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="images/pinkdonut.png" alt="">
+            <p class="card-title">Fronut Donut</p>
+            <h2 class= "card-price">4.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="images/purpledonut.png" alt="">
+            <p class="card-title">Chill Donut</p>
+            <h2 class= "card-price">2.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="images/plusdonut.png" alt="">
+            <p class="card-title">I Donut Know</p>
+            <h2 class= "card-price">6.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="images/donutlogo.png" alt="">
+            <p class="card-title">Chocolate Donut</p>
+            <h2 class= "card-price">2.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+</div>
+</div>
+    </div>
+    <div id="tab2" class="tab-content">
+        <h1>Drinks</h1>
+        <p style="color: black;">Pick from our finest selection of drinks</p>
+        <div class="menu-scroll-box">
+    <div id="customer-drink-items" class="item-grid">
+
+        <div class="item">
+            <img class = "card-img" src="drinks/—Pngtree—iced matcha latte layered green_21499629.png" alt="">
+            <p class="card-title">Sweet Matcha Latte</p>
+            <h2 class= "card-price">8.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/—Pngtree—delicious iced coffee drink with_23500055.png" alt="">
+            <p class="card-title">Tiramisu Delight</p>
+            <h2 class= "card-price">13.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/pngtree-pink-smoothie-with-whipped-cream-strawberries-and-banana-in-a-plastic-png-image_16671763.png" alt="">
+            <p class="card-title">Strawberry Banana Smoothie</p>
+            <h2 class= "card-price">6.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/pngtree-sweet-strawberry-smoothie-with-a-burst-of-flavor-perfect-for-refreshing-png-image_13402838.png" alt="">
+            <p class="card-title">Strawberry Dragonfruit Smoothie</p>
+            <h2 class= "card-price">6.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/pngtree-coffee-ice-drink-soft-with-milk-plastic-cup-png-image_14621829.avif" alt="">
+            <p class="card-title">Carmel Latte</p>
+            <h2 class= "card-price">5.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/pngtree-pineapple-refresh-drink-png-image_14689633.png" alt="">
+            <p class="card-title">Pineapple Mango Refresher</p>
+            <h2 class= "card-price">7.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/pngtree-layered-matcha-mango-smoothie-with-whipped-cream-an.png" alt="">
+            <p class="card-title">Matcha Mango Swirl</p>
+            <h2 class= "card-price">12.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/pngtree-a-tropical-cocktail-with-pink-drink-and-flower-on-the-side-png-image_13520309.png" alt="">
+            <p class="card-title">Pink Lady Mocktail</p>
+            <h2 class= "card-price">7.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img style="size: 100px;" class="card-" src="drinks/a-strawberry-milkshake-with-whipped-cream-and-a-straw-free-png.webp" alt="">
+            <p class="card-title">Strawberry Milkshake</p>
+            <h2 class= "card-price">9.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+
+         <div class="item">
+            <img class = "card-img" src="drinks/Shirly-Temple-of-Doom-1-scaled-1.png" alt="">
+            <p class="card-title">Shirley Temple</p>
+            <h2 class= "card-price">4.99</h2>
+            <button class="cartbtn">Add Too Cart</button>
+        </div>
+</div>
+</div>
+    </div>
+    <script src="master.js"></script>
 </body>
 </html>
