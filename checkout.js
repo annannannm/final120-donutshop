@@ -36,7 +36,7 @@ placeOrderBtn.addEventListener("click", () => {
 
     alert(`Order placed! Thank you for shopping at Donut Shop!`);
     localStorage.removeItem("donutCart"); // Clear saved cart
-    window.location.href = "index.html"; // Return to menu (update filename if needed)
+    window.location.href = "receipt.html"; // Return to menu (update filename if needed)
 });
 
 
