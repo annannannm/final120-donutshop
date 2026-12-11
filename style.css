@@ -426,3 +426,12 @@ input[type="range"] {
 .back-btn:hover {
     background-color: lightpink;
 }
+
+
+input[type="text"],[type="number"],[type="file"],[type="submit"] {
+    border-radius: 7px;
+    min-height: 20px;
+    background-color: pink; 
+    color: palevioletred;           
+    border: 2px solid palevioletred;
+}
