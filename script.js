@@ -105,7 +105,6 @@ if (cartPopup) {
     const cartItemsList = document.querySelector("#cart-items");
     const cartTotalDisplay = document.querySelector("#cart-total");
     const cartCountDisplay = document.querySelector("#cart-count");
-    const checkoutBtn = document.querySelector("#checkout-btn");
     const toggleCartBtn = document.querySelector("#toggle-cart");
     const cartBody = document.querySelector("#cart-body");
 
@@ -139,6 +138,12 @@ cartButtons.forEach((button) => {
 //Quantity add and Remove Buttons
 cartItemsList.addEventListener("click", (event) => {
     const index = event.target.dataset.index;
+    const savedCart = JSON.parse(localStorage.getItem("donutCart") || "[]");
+    savedCart.forEach((item) => {
+        if (cart[index].quantity > item.stock) {
+            alert('Low stock :(');
+        }
+    });
     if (index === undefined) return;
 
     if (event.target.classList.contains("increase-btn")) {
@@ -148,12 +153,13 @@ cartItemsList.addEventListener("click", (event) => {
         if (cart[index].quantity <= 0) {
             cart.splice(index, 1);
         }
+
     } else if (event.target.classList.contains("remove-item-btn")) {
         cart.splice(index, 1);
     }
 
     renderCart();
-});
+ });
 
 //Cart List & Totals
 function renderCart() {
@@ -161,10 +167,13 @@ function renderCart() {
     let total = 0;
     let totalItems = 0;
 
+    
     cart.forEach((item, index) => {
         const itemSubtotal = item.price * item.quantity;
         total += itemSubtotal;
         totalItems += item.quantity;
+    
+
 
         const li = document.createElement("li");
         li.innerHTML = `
@@ -182,18 +191,9 @@ function renderCart() {
             </div>
         `;
         cartItemsList.appendChild(li);
+        cartTotalDisplay.textContent = total.toFixed(2);
+        cartCountDisplay.textContent = totalItems;
     });
-
-    cartTotalDisplay.textContent = total.toFixed(2);
-    cartCountDisplay.textContent = totalItems;
 }
 
-checkoutBtn.addEventListener("click", () => {
-if (cart.length === 0) {
-    alert("Your cart is empty! Add some donuts or drinks first.");
-    return;
 }
-localStorage.setItem("donutCart", JSON.stringify(cart));
-
-window.location.href = "check.html";
-});}

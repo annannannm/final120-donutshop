@@ -181,6 +181,24 @@
 </div>
 </div>
     </div>
+    <div id="cart-popup" class="cart-popup">
+        <div class="cart-header">
+            <h3>Donut Points (<span id="total-points">0</span>)</h3>
+            <h3>Your Cart (<span id="cart-count">0</span>)</h3>
+            <button id="toggle-cart" class="toggle-btn">−</button>
+        </div>
+        <div id="cart-body" class="cart-body">
+            <ul id="cart-items" class="cart-items"></ul>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total:</strong> $<span id="cart-total">0.00</span>
+                </div>
+                <button id="checkout-btn" class="checkout-btn">Checkout</button>
+                <button id="redeem-btn" class="redeem-pts-btn">Checkout with Points</button>
+            </div>
+        </div>
+    </div>
+    <div id="popup" class="points-popup" role="dialog" aria-modal="true" aria-labelledby="points-popup-title" hidden></div>
     <script src="master.js"></script>
 </body>
 </html>
