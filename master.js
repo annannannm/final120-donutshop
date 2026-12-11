@@ -641,6 +641,91 @@ if (cartPopup) {
     });
 }
 
+let selectedOrderType = "";
+let selectedPaymentMethod = "";
+
+function setOrderType(orderType){
+    selectedOrderType = orderType;
+    selectedPaymentMethod = "";
+    const fill = document.getElementById("order-option");
+    const paymentOption = document.getElementById("payment-option");
+    paymentOption.innerHTML = "";
+
+    if (orderType === "pickup"){
+        fill.innerHTML = `
+        <h3>Payment Method:</h3>
+                <button onclick="setPaymentMethod('cash')" id="cash-btn" class="checkout-btn">Cash</button>
+                <button onclick="setPaymentMethod('card')" id="card-btn" class="checkout-btn">Card</button>
+
+            `;
+    }
+
+    if (orderType === "delivery"){
+        fill.innerHTML = `
+        <h3>Payment Method:</h3>
+                <button  id = "cash-null" class = "checkout-btn">No Cash Payment For Delivery</button>
+                <button onclick="setPaymentMethod('card')" id="card-btn" class="checkout-btn">Card</button>
+                <h3>Delivery Address:</h3>
+                <input type="text" id="delivery-address" placeholder="Enter your address" required> 
+                `;
+                updateDeliveryTotal();
+    }
+}
+
+function setPaymentMethod(method){
+    selectedPaymentMethod = method;
+    const fill = document.getElementById("payment-option");
+    const deliveryFee = document.getElementById("delivery-fee")
+    const tip = document.getElementById("tip")
+
+    if (method === "cash"){
+        fill.innerHTML = `
+            <h3>Cash Payment</h3>
+            <p>Please pay at the counter.</p>
+        `;
+    }
+
+    if (method === "card"){
+        let subtotal = document.getElementById("checkout-total")
+
+        fill.innerHTML = `
+            <h3>Card Payment</h3>
+            <p>Please enter your card details below:</p>
+            <form id="card-payment-form">
+                <input type="text" id="card-number" placeholder="Card Number" required>
+                <input type="text" id="card-expiry" placeholder="MM/YY" required>
+                <input type="text" id="card-cvc" placeholder="CVC" required>
+            </form>
+        `
+        deliveryFee.innerHTML = `
+        <p> Delivery Fee = $4.99`
+        
+        
+        tip.innerHTML = `
+        <form>
+        <input type "number" id= "tip" placeholder= "Tip?"
+        </form>`;
+
+        tip.addEventListener("input", () =>{
+            const tipAmount = Number(tip.value) || 0;
+            updateDeliveryTotal(subtotal, tipAmount)
+        })
+        
+    }
+}
+
+function updateDeliveryTotal(subtotal,tipAmount) {
+    total = subtotal + 4.99 + tipAmount
+    let total = document.getElementById("checkout-total")
+
+
+}
+
+
+
+
+
+
 
 
 
@@ -692,11 +777,17 @@ if (checkoutItemsList && checkoutTotalDisplay) {
     checkoutTotalDisplay.textContent = amountDue.toFixed(2);
 
     if (placeOrderBtn) {
+
         placeOrderBtn.addEventListener("click", () => {
             if (savedCart.length === 0) {
                 alert("Nothing to order!");
                 return;
             }
+
+            if (!selectedOrderType || !selectedPaymentMethod) {
+            alert("Please pick an order type and payment option.");
+            return;
+}
 
             alert("Order placed! Thank you for shopping at Donut Shop!");
             const currentPoints = Number(JSON.parse(localStorage.getItem("totalPoints") || "0"));

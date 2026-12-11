@@ -19,6 +19,18 @@
         <h2>Order Summary</h2>
         <ul id="checkout-items" class="cart-items">
         </ul>
+        <div class="order-wrap">
+            <div class = "order-option">
+                <h3>Order Type:</h3>
+                <button onclick = "setOrderType('pickup')" id = "pickup-btn" class = "checkout-btn">Pickup</button>
+                <button onclick = "setOrderType('delivery')" id = "delivery-btn" class = "checkout-btn">Delivery</button>
+            </div>
+            <div id = "order-option">
+            </div>
+            <div id="payment-option"></div>
+        </div>
+        <div id = "tip"></div>
+        <div id = "delivery-fee"></div> 
 
         <div class="cart-total">
             <strong>Final Total:</strong> $<span id="checkout-total">0.00</span>
