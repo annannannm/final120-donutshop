@@ -643,51 +643,55 @@ if (cartPopup) {
 
 let selectedOrderType = "";
 let selectedPaymentMethod = "";
+let checkoutBaseTotal = 0;
+let finalCheckoutTotal = 0;
 
-function setOrderType(orderType){
+function setOrderType(orderType) {
     selectedOrderType = orderType;
     selectedPaymentMethod = "";
     const fill = document.getElementById("order-option");
     const paymentOption = document.getElementById("payment-option");
+    const deliveryFeeDisplay = document.getElementById("delivery-fee");
+    const tipContainer = document.getElementById("tip");
     paymentOption.innerHTML = "";
+    deliveryFeeDisplay.innerHTML = "";
+    tipContainer.innerHTML = "";
 
-    if (orderType === "pickup"){
+    if (orderType === "pickup") {
         fill.innerHTML = `
-        <h3>Payment Method:</h3>
-                <button onclick="setPaymentMethod('cash')" id="cash-btn" class="checkout-btn">Cash</button>
-                <button onclick="setPaymentMethod('card')" id="card-btn" class="checkout-btn">Card</button>
-
-            `;
+            <h3>Payment Method:</h3>
+            <button type="button" onclick="setPaymentMethod('cash')" class="checkout-btn">Cash</button>
+            <button type="button" onclick="setPaymentMethod('card')" class="checkout-btn">Card</button>
+        `;
+    } else if (orderType === "delivery") {
+        fill.innerHTML = `
+            <h3>Payment Method:</h3>
+            <p>Card payment is required for delivery.</p>
+            <button type="button" onclick="setPaymentMethod('card')" class="checkout-btn">Card</button>
+            <h3>Delivery Address:</h3>
+            <input type="text" id="delivery-address" placeholder="Enter your address" required>
+        `;
+        deliveryFeeDisplay.innerHTML = "<p>Delivery fee: $4.99</p>";
+        tipContainer.innerHTML = `
+            <label for="tip-amount">Tip (optional)</label>
+            <input type="number" id="tip-amount" min="0" step="0.01" value="0" placeholder="Enter tip amount">
+        `;
+        document.getElementById("tip-amount").addEventListener("input", updateDeliveryTotal);
     }
 
-    if (orderType === "delivery"){
-        fill.innerHTML = `
-        <h3>Payment Method:</h3>
-                <button  id = "cash-null" class = "checkout-btn">No Cash Payment For Delivery</button>
-                <button onclick="setPaymentMethod('card')" id="card-btn" class="checkout-btn">Card</button>
-                <h3>Delivery Address:</h3>
-                <input type="text" id="delivery-address" placeholder="Enter your address" required> 
-                `;
-                updateDeliveryTotal();
-    }
+    updateDeliveryTotal();
 }
 
-function setPaymentMethod(method){
+function setPaymentMethod(method) {
     selectedPaymentMethod = method;
     const fill = document.getElementById("payment-option");
-    const deliveryFee = document.getElementById("delivery-fee")
-    const tip = document.getElementById("tip")
 
-    if (method === "cash"){
+    if (method === "cash") {
         fill.innerHTML = `
             <h3>Cash Payment</h3>
             <p>Please pay at the counter.</p>
         `;
-    }
-
-    if (method === "card"){
-        let subtotal = document.getElementById("checkout-total")
-
+    } else if (method === "card") {
         fill.innerHTML = `
             <h3>Card Payment</h3>
             <p>Please enter your card details below:</p>
@@ -696,29 +700,22 @@ function setPaymentMethod(method){
                 <input type="text" id="card-expiry" placeholder="MM/YY" required>
                 <input type="text" id="card-cvc" placeholder="CVC" required>
             </form>
-        `
-        deliveryFee.innerHTML = `
-        <p> Delivery Fee = $4.99`
-        
-        
-        tip.innerHTML = `
-        <form>
-        <input type "number" id= "tip" placeholder= "Tip?"
-        </form>`;
-
-        tip.addEventListener("input", () =>{
-            const tipAmount = Number(tip.value) || 0;
-            updateDeliveryTotal(subtotal, tipAmount)
-        })
-        
+        `;
     }
 }
 
-function updateDeliveryTotal(subtotal,tipAmount) {
-    total = subtotal + 4.99 + tipAmount
-    let total = document.getElementById("checkout-total")
+function updateDeliveryTotal() {
+    const totalDisplay = document.getElementById("checkout-total");
+    if (!totalDisplay) {
+        return;
+    }
 
-
+    const tipInput = document.getElementById("tip-amount");
+    const enteredTip = tipInput ? Number(tipInput.value) : 0;
+    const tipAmount = Number.isFinite(enteredTip) ? Math.max(0, enteredTip) : 0;
+    const deliveryFee = selectedOrderType === "delivery" ? 4.99 : 0;
+    finalCheckoutTotal = checkoutBaseTotal + deliveryFee + tipAmount;
+    totalDisplay.textContent = finalCheckoutTotal.toFixed(2);
 }
 
 
@@ -764,6 +761,7 @@ if (checkoutItemsList && checkoutTotalDisplay) {
         Math.min(pendingPoints, availablePoints, Math.floor(finalTotal / 2))
     );
     const amountDue = finalTotal - pointsToRedeem;
+    checkoutBaseTotal = amountDue;
     if (pointsToRedeem > 0) {
         const discountItem = document.createElement("li");
         discountItem.innerHTML = `
@@ -774,7 +772,7 @@ if (checkoutItemsList && checkoutTotalDisplay) {
         `;
         checkoutItemsList.appendChild(discountItem);
     }
-    checkoutTotalDisplay.textContent = amountDue.toFixed(2);
+    updateDeliveryTotal();
 
     if (placeOrderBtn) {
 
@@ -792,8 +790,8 @@ if (checkoutItemsList && checkoutTotalDisplay) {
             alert("Order placed! Thank you for shopping at Donut Shop!");
             const currentPoints = Number(JSON.parse(localStorage.getItem("totalPoints") || "0"));
             localStorage.setItem("totalPoints", JSON.stringify(currentPoints - pointsToRedeem));
-            calculateRevenue(amountDue);
-            calculatePts(amountDue);
+            calculateRevenue(finalCheckoutTotal);
+            calculatePts(finalCheckoutTotal);
             stockUpdate();
             localStorage.removeItem("donutCart");
             localStorage.removeItem("pointsToRedeem");
