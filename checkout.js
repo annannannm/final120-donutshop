@@ -4,7 +4,7 @@ const placeOrderBtn = document.querySelector("#place-order-btn");
 
 // Load saved cart from localStorage
 const savedCart = JSON.parse(localStorage.getItem("donutCart")) || [];
-
+    `v `
 let finalTotal = 0;
 
 if (savedCart.length === 0) {

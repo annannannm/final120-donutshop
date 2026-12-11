@@ -159,9 +159,21 @@ border: #333;
 }
 
 
-.cartbtn{
+.cartbtn {
     margin-top: auto;
-    margin-bottom: 7px;
+    margin-bottom: 10px;
+    background-color: palevioletred;
+    color: white;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    width: 80%;
+    padding: 10px 15px;
+    border: 2px solid palevioletred;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 6px
 }
 
 /* cart stuff */
