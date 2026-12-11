@@ -1,4 +1,4 @@
-    // <!-- WELCOME PAGE -->
+//<!- WELCOME PAGE -->
 
 
 const sign_up_btn = document.querySelector("#sign-up-btn");
@@ -27,7 +27,6 @@ if (sign_up_btn && sign_in_btn && container && signup_form && login_form) {
         alert("Please fill in both boxes!");
         return;
     }
-
     if (username.toLowerCase() === "manager") {
         alert("This username is reserved!");
         return;
@@ -454,12 +453,28 @@ class MenuManager {
             this.editing ? "Close Menu Editor" : "Edit Menu";
         this.render();
     }
+
+    toggleEditor() {
+        if (!this.menuElement) {
+            return;
+        }
+        this.editing = !this.editing;
+        this.menuElement.hidden = !this.editing;
+        document.getElementById("edit-menu-label").textContent =
+            this.editing ? "Close Menu Editor" : "Edit Menu";
+        this.render();
+    }
 }
 
 const menuManager = new MenuManager();
+const totalRevenue = parseFloat(localStorage.getItem("totalRevenue")) || 0;
 
 function displayForm() {
     menuManager.showAddForm();
+}
+
+function addMenuItem() {
+    menuManager.addItem();
 }
 
 function editMenu() {
@@ -486,3 +501,158 @@ buttons.forEach(button => {
   });
 });
 
+
+// CUSTOMER CART
+const cartPopup = document.querySelector("#cart-popup");
+
+if (cartPopup) {
+    const cartButtons = document.querySelectorAll(".cartbtn");
+    const cartItemsList = document.querySelector("#cart-items");
+    const cartTotalDisplay = document.querySelector("#cart-total");
+    const cartCountDisplay = document.querySelector("#cart-count");
+    const checkoutBtn = document.querySelector("#checkout-btn");
+    const toggleCartBtn = document.querySelector("#toggle-cart");
+    const cartBody = document.querySelector("#cart-body");
+    let cart = [];
+
+    toggleCartBtn.addEventListener("click", () => {
+        cartBody.classList.toggle("hidden");
+        toggleCartBtn.textContent = cartBody.classList.contains("hidden") ? "+" : "−";
+    });
+
+    cartButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const itemCard = button.closest(".item");
+            const name = itemCard.querySelector(".card-title, p").textContent;
+            const priceText = itemCard.querySelector(".price, .card-price").textContent;
+            const price = Number(priceText.replace(/[^0-9.-]/g, ""));
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+
+            renderCart();
+        });
+    });
+
+    cartItemsList.addEventListener("click", event => {
+        const target = event.target;
+        const index = Number(target.dataset.index);
+        if (!Number.isInteger(index) || !cart[index]) return;
+
+        if (target.classList.contains("increase-btn")) {
+            cart[index].quantity++;
+        } else if (target.classList.contains("decrease-btn")) {
+            cart[index].quantity--;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+        } else if (target.classList.contains("remove-item-btn")) {
+            cart.splice(index, 1);
+        } else {
+            return;
+        }
+
+        renderCart();
+    });
+
+    function renderCart() {
+        cartItemsList.innerHTML = "";
+        let total = 0;
+        let totalItems = 0;
+
+        cart.forEach((item, index) => {
+            const itemSubtotal = item.price * item.quantity;
+            total += itemSubtotal;
+            totalItems += item.quantity;
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <div class="cart-item-top">
+                    <span>${item.name}</span>
+                    <span>$${itemSubtotal.toFixed(2)}</span>
+                </div>
+                <div class="cart-item-controls">
+                    <div class="qty-controls">
+                        <button class="qty-btn decrease-btn" data-index="${index}">−</button>
+                        <span>Qty: ${item.quantity}</span>
+                        <button class="qty-btn increase-btn" data-index="${index}">+</button>
+                    </div>
+                    <button class="remove-item-btn" data-index="${index}">Remove</button>
+                </div>
+            `;
+            cartItemsList.appendChild(li);
+        });
+
+        cartTotalDisplay.textContent = total.toFixed(2);
+        cartCountDisplay.textContent = totalItems;
+    }
+
+    checkoutBtn.addEventListener("click", () => {
+        if (cart.length === 0) {
+            alert("Your cart is empty! Add some donuts or drinks first.");
+            return;
+        }
+        localStorage.setItem("donutCart", JSON.stringify(cart));
+        window.location.href = "check.html";
+    });
+}
+
+
+
+///CHECKOUT
+
+const checkoutItemsList = document.querySelector("#checkout-items");
+const checkoutTotalDisplay = document.querySelector("#checkout-total");
+const placeOrderBtn = document.querySelector("#place-order-btn");
+
+if (checkoutItemsList && checkoutTotalDisplay) {
+    const savedCart = JSON.parse(localStorage.getItem("donutCart")) || [];
+    let finalTotal = 0;
+
+    if (savedCart.length === 0) {
+        checkoutItemsList.innerHTML = "<li>Your cart is empty.</li>";
+    } else {
+        savedCart.forEach(item => {
+            const subtotal = item.price * item.quantity;
+            finalTotal += subtotal;
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <div class="cart-item-top">
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>$${subtotal.toFixed(2)}</span>
+                </div>
+            `;
+            checkoutItemsList.appendChild(li);
+        });
+    }
+
+    checkoutTotalDisplay.textContent = finalTotal.toFixed(2);
+
+    if (placeOrderBtn) {
+        placeOrderBtn.addEventListener("click", () => {
+            if (savedCart.length === 0) {
+                alert("Nothing to order!");
+                return;
+            }
+
+            alert("Order placed! Thank you for shopping at Donut Shop!");
+            localStorage.removeItem("donutCart");
+            window.location.href = "index.html";
+            viewRevenue();
+        });
+    }
+}
+
+function viewRevenue(){
+    let revbox = document.getElementById("rev-box");
+    revbox.textContent = "Total Revenue: $" + totalRevenue.toFixed(2);
+    totalRevenue = 0;
+    totalRevenue += finalTotal;
+    localStorage.setItem("totalRevenue", totalRevenue.toFixed(2));
+}
+    
