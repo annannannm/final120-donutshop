@@ -1,6 +1,11 @@
 const checkoutItemsList = document.querySelector("#checkout-items");
 const checkoutTotalDisplay = document.querySelector("#checkout-total");
 
+const usernameDisplay = document.querySelector("#receipt-username");
+const username = localStorage.getItem("loggedInUser");
+
+usernameDisplay.textContent = username || "Customer";
+
 // Load saved cart from localStorage
 const savedCart = JSON.parse(localStorage.getItem("donutCart")) || [];
 

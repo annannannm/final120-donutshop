@@ -22,15 +22,18 @@ if (sign_up_btn && sign_in_btn && container && signup_form && login_form) {
 
     const username = document.querySelector("#signup-username").value.trim();
     const password = document.querySelector("#signup-password").value;
+    const name = document.querySelector("#login-name").value.trim();
 
     if (username === "" || password === "") {
         alert("Please fill in both boxes!");
         return;
     }
+
     if (username.toLowerCase() === "manager") {
         alert("This username is reserved!");
         return;
     }
+
     let users = JSON.parse(localStorage.getItem("users")) || [];
     let existingUser = users.find(user => 
         user.username.toLowerCase() === username.toLowerCase()
@@ -39,9 +42,11 @@ if (sign_up_btn && sign_in_btn && container && signup_form && login_form) {
         alert("This username already exists!");
         return;
     }
+
     users.push({
         username: username,
-        password: password
+        password: password,
+        name: name
     });
 
     localStorage.setItem("users", JSON.stringify(users));
@@ -68,13 +73,16 @@ if (sign_up_btn && sign_in_btn && container && signup_form && login_form) {
         window.location.href = "mandash.html";
         return;
     }
+
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
     let foundUser = users.find(user =>
         user.username.toLowerCase() === username.toLowerCase() &&
         user.password === password
     );
+
     if (foundUser) {
+    localStorage.setItem("loggedInUser", foundUser.name);
         window.location.href = "welcome.html";
     } else {
         alert("Incorrect username or password! Please sign up first.");
