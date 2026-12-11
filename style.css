@@ -388,6 +388,8 @@ input[type="range"] {
 /* checkout page */
 .checkout-box {
     max-width: 450px;
+    width: calc(100% - 32px);
+    box-sizing: border-box;
     margin: 30px auto;
     padding: 20px;
     background-color: #fff5f7;
@@ -401,6 +403,43 @@ input[type="range"] {
 .checkout-box h2 {
     text-align: center;
     margin-bottom: 15px;
+}
+
+.order-wrap {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 14px;
+    background: white;
+    border: 1px solid lightpink;
+    border-radius: 10px;
+}
+
+.order-wrap h3 {
+    margin: 4px 0 8px;
+}
+
+.order-wrap input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px;
+    background: white;
+}
+
+.order-wrap label {
+    display: block;
+    margin: 10px 0 4px;
+    font-weight: bold;
+}
+
+#delivery-fee p {
+    margin: 0;
+    font-weight: bold;
+}
+
+#payment-option form {
+    display: grid;
+    gap: 8px;
 }
 
 .checkout-actions {
