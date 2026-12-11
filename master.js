@@ -257,7 +257,8 @@ class MenuManager {
         const saveButton = document.createElement("button");
         saveButton.type = "submit";
         saveButton.textContent = "Save Changes";
-        form.appendChild(saveButton);
+        form.appendChild(saveButton)
+       
 
         const removeButton = document.createElement("button");
         removeButton.type = "button";
