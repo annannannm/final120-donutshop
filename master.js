@@ -27,7 +27,6 @@ if (sign_up_btn && sign_in_btn && container && signup_form && login_form) {
         alert("Please fill in both boxes!");
         return;
     }
-
     if (username.toLowerCase() === "manager") {
         alert("This username is reserved!");
         return;
@@ -83,6 +82,17 @@ if (sign_up_btn && sign_in_btn && container && signup_form && login_form) {
     });
 }
 
+// display total points on welcome page
+
+function displayTotalPoints() {
+    const totalPointsDisplay = document.getElementById("total-points");
+    const totalPoints = JSON.parse(localStorage.getItem("totalPoints")) || 0;
+    if (totalPointsDisplay) {
+        totalPointsDisplay.textContent = totalPoints;
+    }
+}
+
+displayTotalPoints();
 
 //MANAGER MENU PAGE
 
@@ -431,9 +441,9 @@ class MenuManager {
                     <label><input type="radio" name="tab-choice" value="drink" required> Drink</label>
                 </div>
                 <input type="text" id="item-title" placeholder="Item Name" required>
-                <input type="number" id="item-price" step="0.01" placeholder="Item Price" required>
+                <input type="number" id="item-price" min="0" step="0.01" placeholder="Item Price" required>
                 <input type="file" id="item-image" accept="image/*" required>
-                <input type="number" id="item-stock" placeholder="Stock Amt" required>
+                <input type="number" id="item-stock" min="0" placeholder="Stock Amt" required>
                 <button type="submit">Add to Menu</button>
             </form>
         `;
@@ -454,12 +464,28 @@ class MenuManager {
             this.editing ? "Close Menu Editor" : "Edit Menu";
         this.render();
     }
+
+    toggleAdd() {
+        if (!this.formElement) {
+            return;
+        }
+        this.editing = !this.editing;
+        this.formElement.hidden = !this.editing;
+        document.getElementById("add-menu-label").textContent =
+            this.editing ? "Close Menu Editor" : "Add Menu Items";
+        this.showAddForm();
+    }
+
 }
 
 const menuManager = new MenuManager();
 
 function displayForm() {
-    menuManager.showAddForm();
+    menuManager.toggleAdd();
+}
+
+function addMenuItem() {
+    menuManager.addItem();
 }
 
 function editMenu() {
@@ -486,3 +512,324 @@ buttons.forEach(button => {
   });
 });
 
+
+// CUSTOMER CART
+const cartPopup = document.querySelector("#cart-popup");
+
+if (cartPopup) {
+    const cartButtons = document.querySelectorAll(".cartbtn");
+    const cartItemsList = document.querySelector("#cart-items");
+    const cartTotalDisplay = document.querySelector("#cart-total");
+    const cartCountDisplay = document.querySelector("#cart-count");
+    const checkoutBtn = document.querySelector("#checkout-btn");
+    const redeemPointsBtn = document.querySelector("#redeem-btn");
+    const toggleCartBtn = document.querySelector("#toggle-cart");
+    const cartBody = document.querySelector("#cart-body");
+    let cart = [];
+
+    function exceedsAvailableStock(name, quantity) {
+        const menuItems = JSON.parse(localStorage.getItem(MENU_STORAGE_KEY) || "[]");
+        const menuItem = menuItems.find(item => item.name === name);
+        return menuItem && menuItem.stock != null && quantity > Number(menuItem.stock);
+    }
+
+    toggleCartBtn.addEventListener("click", () => {
+        cartBody.classList.toggle("hidden");
+        toggleCartBtn.textContent = cartBody.classList.contains("hidden") ? "+" : "−";
+    });
+
+    cartButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            const itemCard = button.closest(".item");
+            const name = itemCard.querySelector(".card-title, p").textContent;
+            const priceText = itemCard.querySelector(".price, .card-price").textContent;
+            const price = Number(priceText.replace(/[^0-9.-]/g, ""));
+            const existingItem = cart.find(item => item.name === name);
+            const nextQuantity = (existingItem ? existingItem.quantity : 0) + 1;
+            
+
+            if (exceedsAvailableStock(name, nextQuantity)) {
+                alert("Low stock :(");
+                return;
+            }
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+
+            renderCart();
+        });
+    });
+
+    cartItemsList.addEventListener("click", event => {
+        const target = event.target;
+        const index = Number(target.dataset.index);
+        if (!Number.isInteger(index) || !cart[index]) return;
+
+        if (target.classList.contains("increase-btn")) {
+            if (exceedsAvailableStock(cart[index].name, cart[index].quantity + 1)) {
+                alert("Low stock :(");
+                return;
+            }
+            cart[index].quantity++;
+        } else if (target.classList.contains("decrease-btn")) {
+            cart[index].quantity--;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+        } else if (target.classList.contains("remove-item-btn")) {
+            cart.splice(index, 1);
+        } else {
+            return;
+        }
+
+        renderCart();
+    });
+
+    function renderCart() {
+        cartItemsList.innerHTML = "";
+        let total = 0;
+        let totalItems = 0;
+
+        cart.forEach((item, index) => {
+            const itemSubtotal = item.price * item.quantity;
+            total += itemSubtotal;
+            totalItems += item.quantity;
+
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <div class="cart-item-top">
+                    <span>${item.name}</span>
+                    <span>$${itemSubtotal.toFixed(2)}</span>
+                </div>
+                <div class="cart-item-controls">
+                    <div class="qty-controls">
+                        <button class="qty-btn decrease-btn" data-index="${index}">−</button>
+                        <span>Qty: ${item.quantity}</span>
+                        <button class="qty-btn increase-btn" data-index="${index}">+</button>
+                    </div>
+                    <button class="remove-item-btn" data-index="${index}">Remove</button>
+                </div>
+            `;
+            cartItemsList.appendChild(li);
+        });
+
+        cartTotalDisplay.textContent = total.toFixed(2);
+        cartCountDisplay.textContent = totalItems;
+    }
+
+    checkoutBtn.addEventListener("click", () => {
+        if (cart.length === 0) {
+            alert("Your cart is empty! Add some donuts or drinks first.");
+            return;
+        }
+        localStorage.removeItem("pointsToRedeem");
+        localStorage.setItem("donutCart", JSON.stringify(cart));
+        window.location.href = "check.html";
+    });
+
+    redeemPointsBtn.addEventListener("click", () => {
+        if (cart.length === 0) {
+            alert("Your cart is empty! Add some donuts or drinks first.");
+            return;
+        }
+        localStorage.setItem("donutCart", JSON.stringify(cart));
+        checkoutPts();
+    });
+}
+
+
+
+
+///CHECKOUT
+
+const checkoutItemsList = document.querySelector("#checkout-items");
+const checkoutTotalDisplay = document.querySelector("#checkout-total");
+const placeOrderBtn = document.querySelector("#place-order-btn");
+
+if (checkoutItemsList && checkoutTotalDisplay) {
+    const savedCart = JSON.parse(localStorage.getItem("donutCart")) || [];
+    let finalTotal = 0;
+
+    if (savedCart.length === 0) {
+        checkoutItemsList.innerHTML = "<li>Your cart is empty.</li>";
+    } else {
+        savedCart.forEach(item => {
+            const subtotal = item.price * item.quantity;
+            finalTotal += subtotal;
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <div class="cart-item-top">
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>$${subtotal.toFixed(2)}</span>
+                </div>
+            `;
+            checkoutItemsList.appendChild(li);
+        
+        });
+    }   
+
+    const pendingPoints = Number(localStorage.getItem("pointsToRedeem") || "0");
+    const availablePoints = Number(JSON.parse(localStorage.getItem("totalPoints") || "0"));
+    const pointsToRedeem = Math.max(
+        0,
+        Math.min(pendingPoints, availablePoints, Math.floor(finalTotal / 2))
+    );
+    const amountDue = finalTotal - pointsToRedeem;
+    if (pointsToRedeem > 0) {
+        const discountItem = document.createElement("li");
+        discountItem.innerHTML = `
+            <div class="cart-item-top">
+                <span>Donut Points redeemed</span>
+                <span>-$${pointsToRedeem.toFixed(2)}</span>
+            </div>
+        `;
+        checkoutItemsList.appendChild(discountItem);
+    }
+    checkoutTotalDisplay.textContent = amountDue.toFixed(2);
+
+    if (placeOrderBtn) {
+        placeOrderBtn.addEventListener("click", () => {
+            if (savedCart.length === 0) {
+                alert("Nothing to order!");
+                return;
+            }
+
+            alert("Order placed! Thank you for shopping at Donut Shop!");
+            const currentPoints = Number(JSON.parse(localStorage.getItem("totalPoints") || "0"));
+            localStorage.setItem("totalPoints", JSON.stringify(currentPoints - pointsToRedeem));
+            calculateRevenue(amountDue);
+            calculatePts(amountDue);
+            stockUpdate();
+            localStorage.removeItem("donutCart");
+            localStorage.removeItem("pointsToRedeem");
+            window.location.href = "index.html";
+            
+        });
+            
+        };
+    }
+
+function calculatePts(finalTotal) {
+    const earnedPoints = Math.floor(finalTotal / 2);
+    const totalPoints = (JSON.parse(localStorage.getItem("totalPoints")) || 0) + earnedPoints;
+    localStorage.setItem("totalPoints", JSON.stringify(totalPoints));
+    const totalPointsDisplay = document.getElementById("total-points");
+    if (totalPointsDisplay) {
+        totalPointsDisplay.textContent = totalPoints;
+    }
+}
+
+function getTotalRevenue() {
+    const savedRevenue = localStorage.getItem("totalRevenue");
+    if (savedRevenue === null || savedRevenue === "NaN") {
+        return 0;
+    }
+
+    const totalRevenue = JSON.parse(savedRevenue);
+    return Number(totalRevenue) ? totalRevenue : 0;
+}
+
+function calculateRevenue(orderTotal) {
+    const totalRevenue = getTotalRevenue() + orderTotal;
+    localStorage.setItem("totalRevenue", JSON.stringify(totalRevenue));
+}
+
+function viewRevenue() {
+    const revbox = document.getElementById("rev-box");
+    if (!revbox) {
+        return;
+    }
+    revbox.textContent = "Total Revenue: $" + getTotalRevenue().toFixed(2);
+}
+
+function checkoutPts() {
+    const popup = document.getElementById("popup");
+    const savedCart = JSON.parse(localStorage.getItem("donutCart") || "[]");
+    if (!popup || savedCart.length === 0) {
+        return;
+    }
+
+    popup.hidden = false;
+    const points = JSON.parse(localStorage.getItem("totalPoints") || "0");
+    const total = savedCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const maxRedeemable = Math.min(points, Math.floor(total / 2));
+    popup.innerHTML = `
+        <h2 id="points-popup-title">Checkout with Donut Points</h2>
+        <p>Points can cover up to 50% of your order total.</p>
+        <p>You have <strong>${points}</strong> Donut Points available.</p>
+        <label for="volume">How many points to redeem? <span id="points-selected">0</span></label>
+        <input type="range" id="volume" name="volume" min="0" max="${maxRedeemable}" value="0" step="1"
+            oninput="document.getElementById('points-selected').textContent = this.value">
+        <button type="button" onclick="closePointsPopup()">Close</button>
+        <button type="button" onclick="redeemPoints()">Redeem Points</button>
+    `;
+}
+
+function closePointsPopup() {
+    const popup = document.getElementById("popup");
+    if (popup) {
+        popup.hidden = true;
+    }
+}
+
+function redeemPoints(){
+    const popup = document.getElementById("popup");
+    const savedCart = JSON.parse(localStorage.getItem("donutCart") || "[]");
+    const slider = document.getElementById("volume");
+    if (!popup || !slider || savedCart.length === 0) {
+        return;
+    }
+
+    const points = Number(JSON.parse(localStorage.getItem("totalPoints") || "0"));
+    const total = savedCart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const maxRedeemable = Math.min(points, Math.floor(total / 2));
+    const pointsToRedeem = Number(slider.value);
+    if (!Number.isInteger(pointsToRedeem) || pointsToRedeem < 0 || pointsToRedeem > maxRedeemable) {
+        alert("Invalid points amount.");
+        return;
+    }
+
+    localStorage.setItem("pointsToRedeem", String(pointsToRedeem));
+    popup.hidden = true;
+    window.location.href = "check.html";
+}
+
+
+
+
+function stockUpdate(){
+    const savedCart = JSON.parse(localStorage.getItem("donutCart") || "[]");
+    // const stockDisplay = document.querySelectorAll(".card-stock");
+    const menuItems = JSON.parse(localStorage.getItem("menuItems")) || [];
+
+    if (savedCart.length === 0) {
+        return;
+    }
+    else {
+        savedCart.forEach(cartItem => {
+            const menuItem = menuItems.find(item => item.name === cartItem.name);
+            // const menuStock = menuItems.find(item => item.stock === cartItem.stock);
+
+            if (cartItem.name && cartItem.quantity){
+                let newStock = menuItem.stock - cartItem.quantity;
+                menuItem.stock = newStock;
+                localStorage.setItem("menuItems", JSON.stringify(menuItems));
+            }
+            if (menuItem.stock <= 0 && cartItem.quantity > menuItem.stock) {
+            
+                alert('Low stock :(');
+                style.display = "background-color: red";
+            }
+
+            document.querySelectorAll(".card-stock").forEach(stockElement => {
+                if (stockElement.textContent.includes(menuItem.name)) {
+                    stockElement.textContent = `Stock: ${menuItem.stock}`;
+                }
+            });
+        });
+    }
+
+}

@@ -23,22 +23,30 @@
                     <button onclick = "displayForm()" type="button" id="add-menu-btn" style="border: none; background: transparent; cursor: pointer;">
                         <img src = "images/pinkdonut.png" width="80px">
                     </button>
-                    <p class = "btn-text">Add Menu Items</p>
-                <div id = "form-container">
+                    <p class = "btn-text" id = "add-menu-label">Add Menu Items</p>
+                <div id = "form-container" hidden>
                 </div>
                 </div>
 
+                <div class = "btn3">
+                    <button onclick = "viewRevenue()" type="button" id="rev-btn" style="border: none; background: transparent; cursor: pointer;">
+                        <img src = "images/plusdonut.png" width = "80px">
+                    </button>
+                    <p class = "btn-text">Revenue</p>
+                    <div id = "rev-box"></div>
+                </div>
 
                 <div class = "btn2">
-                    <button onclick = "editMenu()" type="button" id="edit-menu-btn" aria-label="Edit Menu" style="border: none; background: transparent; cursor: pointer;">
+                    <button onclick = "editMenu()" type="button" id="edit-menu-btn" style="border: none; background: transparent; cursor: pointer;">
                         <img src = "images/purpledonut.png" width="80px">
                     </button>
                     <p class = "btn-text-edit" id="edit-menu-label">Edit Menu</p>
+                    <div id="menu-container" hidden></div>
+
 
                 </div>
                 </div>
                 
-                <div id="menu-container" hidden></div>
                  <!-- <div class = "btn2">
                     <button type="button" id="stock-btn" style="border: none; background: transparent; cursor: pointer;">
                         <img src = "images/purpledonut.png" width = "50px">
@@ -46,6 +54,7 @@
                     <p class = "btn-text">View Stock</p> -->
 
                 </div>
+                
                 
             </div>
         </div>

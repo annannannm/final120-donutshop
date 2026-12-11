@@ -6,7 +6,7 @@
 body{
     background-image: url(images/bgdonut.jpg);
     background-repeat: no-repeat;
-    background-size: 105%;
+    background-size: 111%;
 }
 
 
@@ -58,7 +58,7 @@ button{
     padding-right: 20px;;
 }
 
-.btn1 p{
+.btn1 p, .btn3 p{
    
     font-size: 40px;
     color: palevioletred

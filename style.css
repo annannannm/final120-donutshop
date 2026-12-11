@@ -318,7 +318,7 @@ input[type="text"] {
     margin-bottom: 10px;
 }
 
-.checkout-btn {
+.checkout-btn, .redeem-pts-btn {
     width: 100%;
     padding: 10px;
     background-color: palevioletred;
@@ -329,10 +329,47 @@ input[type="text"] {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    margin: 5px 0;
+    
 }
 
-.checkout-btn:hover {
+.checkout-btn:hover, .redeem-pts-btn:hover {
     background-color: #c74b75;
+}
+
+.points-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1100;
+    width: min(90vw, 380px);
+    padding: 20px;
+    background-color: #fff5f7;
+    border: 4px solid lightpink;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    font-family: monospace;
+    color: palevioletred;
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 8px;
+    background: lightpink;
+    border-radius: 5px;
+    outline: none;
+    accent-color: palevioletred;
+}
+
+.points-popup[hidden] {
+    display: none;
+}
+
+.points-popup input[type="range"] {
+    display: block;
+    width: 100%;
+    margin: 14px 0;
 }
 
 /* checkout page */
