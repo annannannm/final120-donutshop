@@ -36,4 +36,7 @@ checkoutTotalDisplay.textContent = savedReceipt && Number.isFinite(Number(savedR
     ? Number(savedReceipt.total).toFixed(2)
     : finalTotal.toFixed(2);
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> dbe96bc (final push fr)
