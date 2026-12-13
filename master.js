@@ -142,16 +142,16 @@ class MenuManager {
 
     getDefaultItems() {
         return [
-            new MenuItem("default-donut-strawberry-frosted", "Strawberry Frosted Sprinkles", "donut", 2.99, null),
-            new MenuItem("default-donut-cross", "Cross Donut", "donut", 4.99, null),
-            new MenuItem("default-donut-purple-jelly", "Purple Jelly Donut", "donut", 3.99, null),
-            new MenuItem("default-donut-zuudddeee", 'The "zuudddeee" Donut', "donut", 5.99, null),
-            new MenuItem("default-donut-turkey-bacon", "Turkey Bacon Donut", "donut", 7.99, null),
-            new MenuItem("default-donut-donut-donut", "Donut Donut", "donut", 10.99, null),
-            new MenuItem("default-donut-fronut", "Fronut Donut", "donut", 4.99, null),
-            new MenuItem("default-donut-chill", "Chill Donut", "donut", 2.99, null),
-            new MenuItem("default-donut-i-donut-know", "I Donut Know", "donut", 6.99, null),
-            new MenuItem("default-donut-chocolate", "Chocolate Donut", "donut", 2.99, null),
+            new MenuItem("default-donut-strawberry-frosted", "Strawberry Frosted Sprinkles", "donut", 2.99, null, "images/pinkdonut.png"),
+            new MenuItem("default-donut-cross", "Cross Donut", "donut", 4.99, null, "images/plusdonut.png"),
+            new MenuItem("default-donut-purple-jelly", "Purple Jelly Donut", "donut", 3.99, null, "images/purpledonut.png"),
+            new MenuItem("default-donut-zuudddeee", 'The "zuudddeee" Donut', "donut", 5.99, null, "images/pinkdonut.png"),
+            new MenuItem("default-donut-turkey-bacon", "Turkey Bacon Donut", "donut", 7.99, null, "images/donutlogo.png"),
+            new MenuItem("default-donut-donut-donut", "Donut Donut", "donut", 10.99, null, "images/donutlogo.png"),
+            new MenuItem("default-donut-fronut", "Fronut Donut", "donut", 4.99, null, "images/pinkdonut.png"),
+            new MenuItem("default-donut-chill", "Chill Donut", "donut", 2.99, null, "images/purpledonut.png"),
+            new MenuItem("default-donut-i-donut-know", "I Donut Know", "donut", 6.99, null, "images/plusdonut.png"),
+            new MenuItem("default-donut-chocolate", "Chocolate Donut", "donut", 2.99, null, "images/donutlogo.png"),
             new MenuItem("default-drink-sweet-matcha-latte", "Sweet Matcha Latte", "drink", 8.99, null, "drinks/—Pngtree—iced matcha latte layered green_21499629.png"),
             new MenuItem("default-drink-tiramisu-delight", "Tiramisu Delight", "drink", 13.99, null, "drinks/—Pngtree—delicious iced coffee drink with_23500055.png"),
             new MenuItem("default-drink-strawberry-banana-smoothie", "Strawberry Banana Smoothie", "drink", 6.99, null, "drinks/pngtree-pink-smoothie-with-whipped-cream-strawberries-and-banana-in-a-plastic-png-image_16671763.png"),
@@ -252,6 +252,7 @@ class MenuManager {
         const price = this.createInput("Price", "number", item.price, true);
         price.input.step = "0.01";
         const stock = this.createInput("Stock", "number", item.stock, false);
+        stock.input.min = "0";
         const newImage = this.createInput("Replace image (optional)", "file", "", false);
         newImage.input.accept = "image/*";
 
@@ -924,15 +925,14 @@ function stockUpdate(){
             const menuItem = menuItems.find(item => item.name === cartItem.name);
             // const menuStock = menuItems.find(item => item.stock === cartItem.stock);
 
+            if (!menuItem || menuItem.stock == null) {
+                return;
+            }
+
             if (cartItem.name && cartItem.quantity){
                 let newStock = menuItem.stock - cartItem.quantity;
                 menuItem.stock = newStock;
                 localStorage.setItem("menuItems", JSON.stringify(menuItems));
-            }
-            if (menuItem.stock <= 0 && cartItem.quantity > menuItem.stock) {
-            
-                alert('Low stock :(');
-                style.display = "background-color: red";
             }
 
             document.querySelectorAll(".card-stock").forEach(stockElement => {
