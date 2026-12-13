@@ -180,6 +180,17 @@ class MenuManager {
             localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(items));
         }
 
+        let stockWasClamped = false;
+        for (const item of items) {
+            if (item.stock != null && Number(item.stock) < 0) {
+                item.stock = 0;
+                stockWasClamped = true;
+            }
+        }
+        if (stockWasClamped) {
+            localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(items));
+        }
+
         return items;
     }
 
@@ -210,7 +221,7 @@ class MenuManager {
 
         const stock = document.createElement("p");
         stock.className = "card-stock";
-        stock.textContent = item.stock == null ? "" : `Stock: ${item.stock}`;
+        stock.textContent = item.stock == null ? "Stock: Unlimited" : `Stock: ${item.stock}`;
 
         card.append(image, name, price, stock);
 
@@ -930,7 +941,7 @@ function stockUpdate(){
             }
 
             if (cartItem.name && cartItem.quantity){
-                let newStock = menuItem.stock - cartItem.quantity;
+                let newStock = Math.max(0, Number(menuItem.stock) - Number(cartItem.quantity));
                 menuItem.stock = newStock;
                 localStorage.setItem("menuItems", JSON.stringify(menuItems));
             }
