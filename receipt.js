@@ -35,8 +35,3 @@ if (savedCart.length === 0) {
 checkoutTotalDisplay.textContent = savedReceipt && Number.isFinite(Number(savedReceipt.total))
     ? Number(savedReceipt.total).toFixed(2)
     : finalTotal.toFixed(2);
-
-<<<<<<< HEAD
-
-=======
->>>>>>> dbe96bc (final push fr)
